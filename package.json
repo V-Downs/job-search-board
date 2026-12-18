@@ -13,10 +13,7 @@
   },
   "scripts": {
     "start": "node bin/start.js",
-    "test": "node test/e2e.mjs",
-    "build:site": "node scripts/build-site.mjs",
-    "set-repo": "node scripts/set-repo.mjs",
-    "site": "node scripts/build-site.mjs && python3 -m http.server 4179 --directory site"
+    "test": "node test/e2e.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

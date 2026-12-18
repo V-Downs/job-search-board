@@ -62,15 +62,9 @@ Agent prompt: [`prompts/setup-digitalocean.md`](prompts/setup-digitalocean.md).
 
 Any host that runs Node 20 or newer and gives you a Postgres connection string works. Set `DATABASE_URL` and `APP_PASSWORD`, then run `npm install && npm start`. The server listens on `PORT` (default 3000) and has a health check at `/healthz`.
 
-## The landing page
+## The website
 
-[`site/`](site/) is a one-page site with deploy buttons for all three platforms and copy-and-paste prompts for your agent. Put your repo URL in `site/config.json`, then build it:
-
-```bash
-npm run build:site
-```
-
-To build it and preview it at http://localhost:4179, run `npm run site`. Building writes `site/index.html` and `site/agent.md` from the prompts in `prompts/`. Host the `site/` folder anywhere static (GitHub Pages, Vercel, Netlify). Set `siteUrl` in the config so the page shows the real address of `agent.md`.
+There is a one-page site with deploy buttons for all three platforms, an interactive demo, and copy-and-paste prompts for your agent: https://job-search-board-site.vercel.app. Its source is kept in a separate repository and builds from the prompts in [`prompts/`](prompts/), so the setup steps here stay the source of truth.
 
 ## Fill it from your own inbox
 
@@ -170,6 +164,5 @@ db/schema.sql         the table, for reference (the API creates it for you)
 render.yaml           Render Blueprint: web service and Postgres
 .do/                  DigitalOcean App Platform template (the Deploy to DigitalOcean button)
 prompts/              setup prompts for each platform, and a fill-my-board prompt
-site/                 the landing page (build it with npm run build:site)
 AGENTS.md             notes for coding agents (CLAUDE.md points to it)
 ```
