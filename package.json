@@ -1,0 +1,25 @@
+{
+  "name": "job-search-board",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "A kanban board for a job search, with an optional Postgres database. Runs on Vercel, Render, DigitalOcean, or anywhere Node runs.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "scripts": {
+    "start": "node bin/start.js",
+    "test": "node test/e2e.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "set-repo": "node scripts/set-repo.mjs",
+    "site": "node scripts/build-site.mjs && python3 -m http.server 4179 --directory site"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.4"
+  }
+}

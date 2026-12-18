@@ -1,0 +1,28 @@
+# Render Blueprint: one web service and one Postgres database, wired together.
+# Deploy with the button in the README, or in the dashboard: New, Blueprint, pick this repo.
+databases:
+  - name: job-search-board-db
+    databaseName: jobsearch
+    user: jobsearch
+    plan: free            # change to a paid plan to keep the data long term; check Render's current free-tier limits
+    ipAllowList: []       # only your services on Render can connect
+
+services:
+  - type: web
+    name: job-search-board
+    runtime: node
+    plan: free            # free web services sleep when idle; a paid plan keeps it awake
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        fromDatabase:
+          name: job-search-board-db
+          property: connectionString
+      - key: APP_PASSWORD
+        generateValue: true   # a random password; read it in the dashboard under Environment, or replace it with your own
+      - key: SESSION_SECRET
+        generateValue: true   # signs the login cookie, so a cookie alone cannot be used to guess the password

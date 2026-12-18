@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Job Search 2027</title>
+<link rel="icon" type="image/png" href="logos/favicon.png">
+<link rel="apple-touch-icon" href="logos/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Theme: calm cool-grey paper, white panels, near-black bands, one violet-indigo accent. */
+  :root {
+    color-scheme: light;
+    --user-accent: #645ceb;          /* set by the colour picker */
+    --user-accent-ink: #ffffff;      /* readable text on the accent */
+    --tint: 22,23,28;                /* rgb of the ink, for translucent overlays */
+    --taste-ground: #f8f8fa;
+    --taste-panel: #ffffff;
+    --taste-ink: #16171c;
+    --taste-ink-body: #454856;
+    --taste-ink-soft: #666a7c;
+    --taste-ink-faint: #9195a6;
+    --taste-line: #eaebee;
+    --taste-line-strong: #d9dbe1;
+    --taste-dark: #0b0c10;
+    --taste-dark-panel: #17181d;
+    --taste-dark-line: rgba(255,255,255,.08);
+    --taste-ink-on-dark: #f7f8f8;
+    --taste-ink-on-dark-soft: #8a8f98;
+    --taste-accent: var(--user-accent);
+    --taste-accent-on-dark: color-mix(in srgb, var(--user-accent) 65%, white);
+    --taste-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --taste-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --taste-radius: 6px;
+    --taste-radius-panel: 14px;
+    --taste-radius-pill: 999px;
+    --taste-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --taste-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --btn-ink: #fff;
+    --taste-button: linear-gradient(#30323d, #16171c);
+    --taste-button-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px #16171c, 0 1px 2px rgba(22,23,28,.28);
+    --taste-control-shadow: inset 0 0 0 1px var(--taste-line-strong), 0 1px 2px rgba(22,23,28,.05);
+    --taste-lift: 0 0 0 1px rgba(22,23,28,.03), 0 1px 1px -0.5px rgba(22,23,28,.03), 0 3px 3px -1.5px rgba(22,23,28,.03), 0 6px 6px -3px rgba(22,23,28,.03), 0 12px 12px -6px rgba(22,23,28,.03), 0 24px 24px -12px rgba(22,23,28,.03);
+    --hover: #f3f3f6;
+    --card-hover: #fcfcfd;
+    --seg-on: var(--taste-panel);
+    --glass: rgba(255,255,255,.72);
+    --glass-edge: rgba(255,255,255,.6);
+    --glass-shadow: 0 8px 24px -12px rgba(22,23,28,.18);
+    --ground-glass: rgba(248,248,250,.82);
+    --field-shadow: 0 1px 2px rgba(22,23,28,.04);
+    --field-bg: var(--taste-panel);
+    --mark: var(--taste-ink);
+    --sheet-shadow: 0 32px 64px -24px rgba(22,23,28,.3);
+  }
+  /* Dark: the near-black band colours become the page; depth comes from hairlines, not shadows. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --tint: 255,255,255;
+    --taste-ground: #0b0c10;
+    --taste-panel: #17181d;
+    --taste-ink: #f7f8f8;
+    --taste-ink-body: #b9bcc6;
+    --taste-ink-soft: #8a8f98;
+    --taste-ink-faint: #62666d;
+    --taste-line: rgba(255,255,255,.08);
+    --taste-line-strong: rgba(255,255,255,.14);
+    --taste-accent: var(--taste-accent-on-dark);
+    --btn-ink: #16171c;
+    --taste-button: linear-gradient(#ffffff, #dcdde2);
+    --taste-button-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.4);
+    --taste-control-shadow: inset 0 0 0 1px var(--taste-line-strong);
+    --taste-lift: 0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.04), 0 12px 24px -12px rgba(0,0,0,.6);
+    --hover: #1f2026;
+    --card-hover: #1c1d23;
+    --seg-on: #24252c;
+    --glass: rgba(23,24,29,.72);
+    --glass-edge: rgba(255,255,255,.08);
+    --glass-shadow: 0 8px 24px -12px rgba(0,0,0,.6);
+    --ground-glass: rgba(11,12,16,.8);
+    --field-shadow: none;
+    --field-bg: rgba(255,255,255,.05);
+    --mark: rgba(255,255,255,.14);
+    --sheet-shadow: 0 32px 64px -24px rgba(0,0,0,.8);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { min-height: 100vh; display: flex; flex-direction: column; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/20px var(--taste-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+  /* Buttons */
+  button { font: 500 13px/20px var(--taste-sans); white-space: nowrap; cursor: pointer; border: 0; }
+  .btn { padding: 6px 14px; border-radius: var(--taste-radius-pill); transition: transform 160ms var(--taste-ease-out), filter 150ms var(--taste-ease), background-color 150ms var(--taste-ease); }
+  .primary { color: var(--btn-ink); background: var(--taste-button); box-shadow: var(--taste-button-shadow); }
+  .secondary { color: var(--taste-ink); background: var(--taste-panel); box-shadow: var(--taste-control-shadow); }
+  /* The one coloured button: a deliberate exception to the theme, for the main action. */
+  .primary.accent { color: var(--user-accent-ink); background: linear-gradient(color-mix(in srgb, var(--user-accent) 86%, white), var(--user-accent)); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px color-mix(in srgb, var(--user-accent) 78%, black), 0 1px 2px color-mix(in srgb, var(--user-accent) 35%, transparent); }
+  .quiet { padding: 6px 8px; background: transparent; color: var(--taste-ink-soft); border-radius: 4px; transition: color 150ms var(--taste-ease); }
+  @media (hover: hover) and (pointer: fine) {
+    .primary:hover { filter: brightness(1.22); }
+    .secondary:hover { background: var(--hover); }
+    :root[data-theme="dark"] .primary:not(.accent):hover { filter: brightness(.9); }
+    .quiet:hover { color: var(--taste-ink); }
+  }
+  .btn:active { transform: scale(0.97); }
+  .primary:active { filter: brightness(0.86); }
+  .secondary:active { background: var(--taste-line); }
+  button:focus-visible, .card:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+
+  /* Fields */
+  input, select, textarea { width: 100%; font: 400 13px/20px var(--taste-sans); color: var(--taste-ink); padding: 7px 12px; border: 0; border-radius: var(--taste-radius); background: var(--field-bg); box-shadow: inset 0 0 0 1px var(--taste-line-strong), var(--field-shadow); transition: box-shadow 150ms var(--taste-ease); }
+  textarea { resize: vertical; min-height: 64px; }
+  input::placeholder, textarea::placeholder { color: var(--taste-ink-faint); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px var(--taste-accent), 0 0 0 3px color-mix(in srgb, var(--taste-accent) 18%, transparent); }
+
+  /* Nav */
+  .nav { position: sticky; top: 12px; z-index: 10; margin: 12px 24px 0; transition: background-color 200ms var(--taste-ease), box-shadow 200ms var(--taste-ease), color 200ms var(--taste-ease); height: 44px; border-radius: var(--taste-radius-panel); background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--taste-lift), var(--glass-shadow); display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px; font: 500 13px/20px var(--taste-sans); }
+  .mark { flex: none; display: block; width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 2px 8px -2px rgba(100,60,235,.5); }
+  .nav .sp { flex: 1; }
+  /* While the bar sits over the dark hero it is dark glass; past the hero it turns to light glass. */
+  .nav.on-dark { color: var(--taste-ink-on-dark); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--taste-dark-line), inset 0 1px 0 rgba(255,255,255,.06); }
+  .nav.on-dark input { color: var(--taste-ink-on-dark); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--taste-dark-line); }
+  .nav.on-dark input::placeholder { color: var(--taste-ink-on-dark-soft); }
+  .nav.on-dark input:focus-visible { box-shadow: inset 0 0 0 1px var(--taste-accent-on-dark), 0 0 0 3px color-mix(in srgb, var(--taste-accent-on-dark) 25%, transparent); }
+  .nav.on-dark .secondary { color: var(--taste-ink-on-dark); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--taste-dark-line); }
+  .nav.on-dark .secondary:hover { background: rgba(255,255,255,.1); }
+  .nav input { width: 220px; padding: 4px 12px; border-radius: var(--taste-radius-pill); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; margin-top: -56px; padding: 120px 56px 0; color: var(--taste-ink-on-dark); background: radial-gradient(70% 120% at 0% -20%, color-mix(in srgb, var(--taste-accent-on-dark) 16%, transparent), transparent), var(--taste-dark); }
+  :root[data-theme="dark"] .hero { border-bottom: 1px solid var(--taste-dark-line); }
+  .hero.gl { background: var(--taste-dark); }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1200ms var(--taste-ease); }
+  .hero.gl canvas { opacity: 1; }
+  .hero > :not(canvas) { position: relative; }
+  .hero-top { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; padding-bottom: 44px; }
+  .eyebrow { display: flex; align-items: center; gap: 8px; font: 500 13px/20px var(--taste-sans); color: var(--taste-accent); }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--taste-accent); }
+  .hero .eyebrow { color: var(--taste-accent-on-dark); }
+  .hero .eyebrow::before { background: var(--taste-accent-on-dark); }
+  h1 { margin: 16px 0 0; font: 500 60px/62px var(--taste-sans); letter-spacing: -0.04em; }
+  h1[contenteditable] { overflow-wrap: anywhere; margin-left: -10px; padding: 0 10px; border-radius: 12px; cursor: text; outline: 0; transition: box-shadow 150ms var(--taste-ease), background-color 150ms var(--taste-ease); }
+  @media (hover: hover) and (pointer: fine) { h1[contenteditable]:hover { box-shadow: inset 0 0 0 1px var(--taste-dark-line); } }
+  h1[contenteditable]:focus { background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--taste-accent-on-dark), 0 0 0 3px color-mix(in srgb, var(--taste-accent-on-dark) 25%, transparent); }
+  .week { display: grid; grid-template-columns: repeat(7, 40px); gap: 6px; height: 132px; }
+  .week div { display: grid; grid-template-rows: 1fr auto; gap: 8px; text-align: center; font: 400 12px/16px var(--taste-mono); color: var(--taste-ink-on-dark-soft); }
+  .week i { align-self: end; border-radius: 4px 4px 0 0; background: linear-gradient(rgba(255,255,255,.13), rgba(255,255,255,.05)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .week .on i { background: linear-gradient(color-mix(in srgb, var(--taste-accent-on-dark) 70%, white), var(--taste-accent-on-dark)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 24px color-mix(in srgb, var(--taste-accent-on-dark) 25%, transparent); }
+  .week .on { color: var(--taste-ink-on-dark); }
+  .band { padding: 24px 0; border-top: 1px solid var(--taste-dark-line); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 0 24px; border-left: 1px solid var(--taste-dark-line); min-width: 0; }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat b { display: block; font: 500 20px/26px var(--taste-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat span { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-on-dark-soft); }
+
+  /* Board */
+  .board { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(264px, 1fr); gap: 12px; padding: 28px 24px 80px; overflow-x: auto; align-items: start; }
+  .col { border-radius: var(--taste-radius-panel); background: rgba(var(--tint),.04); box-shadow: inset 0 0 0 1px rgba(var(--tint),.04); padding: 4px; transition: background-color 150ms var(--taste-ease), box-shadow 150ms var(--taste-ease); }
+  .col.over { background: rgba(var(--tint),.07); box-shadow: inset 0 0 0 1px var(--taste-line-strong); }
+  .col h2 { margin: 0; padding: 8px 10px 8px 12px; display: flex; align-items: center; gap: 10px; font: 500 13px/20px var(--taste-sans); }
+  .col h2 code { margin-left: auto; font: 400 12px/20px var(--taste-mono); color: var(--taste-ink-faint); }
+  .col h2 button { width: 22px; height: 22px; padding: 0; border-radius: 50%; background: transparent; color: var(--taste-ink-soft); font: 400 16px/20px var(--taste-sans); transition: color 150ms var(--taste-ease), background-color 150ms var(--taste-ease); }
+  .col h2 button:hover { color: var(--taste-ink); background: rgba(var(--tint),.06); }
+  .cards { display: grid; gap: 4px; min-height: 56px; align-content: start; }
+  .empty { margin: 0; padding: 16px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--taste-line-strong); color: var(--taste-ink-faint); font: 400 13px/20px var(--taste-sans); }
+
+  .card { display: block; width: 100%; text-align: left; white-space: normal; padding: 12px 14px; border-radius: 10px; background: var(--taste-panel); box-shadow: var(--taste-lift); font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-body); cursor: grab; transition: background-color 150ms var(--taste-ease), box-shadow 150ms var(--taste-ease), opacity 150ms var(--taste-ease), transform 150ms var(--taste-ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { background: var(--card-hover); box-shadow: var(--taste-lift), 0 0 0 1px color-mix(in srgb, var(--taste-accent) 60%, transparent), 0 6px 20px -6px color-mix(in srgb, var(--taste-accent) 38%, transparent); }
+    .card.dragging:hover { box-shadow: var(--taste-lift); }
+  }
+  .card.dragging { opacity: .35; }
+  .card .top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .av { flex: none; width: 28px; height: 28px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: var(--taste-panel); box-shadow: 0 0 0 1px var(--taste-line); font: 500 11px/1 var(--taste-sans); letter-spacing: .02em; color: var(--taste-ink-soft); }
+  .av img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .av.person { border-radius: 50%; background: var(--taste-ground); }
+  .av.logo { background: #fff; }
+  .card b { font-weight: 500; color: var(--taste-ink); min-width: 0; overflow-wrap: anywhere; }
+  .card em { margin-left: auto; flex: none; font: 400 12px/18px var(--taste-sans); font-style: normal; color: var(--taste-ink-soft); padding: 0 8px; border-radius: var(--taste-radius-pill); box-shadow: inset 0 0 0 1px var(--taste-line); }
+  .card .who { display: block; }
+  .card .role { display: block; color: var(--taste-ink-soft); }
+  .card .next { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--taste-line); }
+  .card .when { display: flex; align-items: center; gap: 8px; margin-top: 4px; font: 400 12px/20px var(--taste-mono); color: var(--taste-ink-faint); }
+  .card .when.today { color: var(--taste-ink-body); }
+  .card .when.today::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--taste-accent); }
+
+
+  /* Select: custom chevron, and the open list follows the chosen mode */
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  select { -webkit-appearance: none; appearance: none; padding-right: 34px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238a8d96' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; transition: box-shadow 150ms var(--taste-ease); }
+  select:hover { box-shadow: inset 0 0 0 1px var(--taste-line-strong); }
+  select option { background: var(--taste-panel); color: var(--taste-ink); }
+  .hint { margin: 0 0 14px; font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+  .hint.error { color: #d6456b; }
+
+  /* Dialog */
+  dialog { width: min(520px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: var(--taste-radius-panel); background: var(--taste-ground); color: var(--taste-ink); box-shadow: var(--taste-lift), var(--sheet-shadow); }
+  dialog::backdrop { background: rgba(11,12,16,.4); }
+  dialog form { margin: 0; }
+  dialog .body { background: var(--taste-panel); padding: 22px 24px 24px; border-bottom: 1px solid var(--taste-line); border-radius: 0 0 10px 10px; }
+  dialog h3 { margin: 8px 0 16px; font: 500 20px/26px var(--taste-sans); letter-spacing: -0.02em; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .grid .wide { grid-column: 1 / -1; }
+  label { display: block; font: 500 13px/20px var(--taste-sans); margin-bottom: 6px; }
+  dialog .acts { display: flex; align-items: center; gap: 8px; padding: 12px 24px; }
+  dialog .acts .sp { flex: 1; }
+
+  /* Motion: ease-out only, transform and opacity only, no loops. Frequent things (hover, press) stay tiny; occasional things (dialog, popover, first load) get a short entrance. */
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop-in { from { opacity: 0; transform: scale(.96) translateY(4px); } }
+  @keyframes dlg-in { from { opacity: 0; transform: scale(.97) translateY(6px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes land { from { opacity: .5; transform: scale(.97); } }
+  .pop:not([hidden]) { transform-origin: bottom left; animation: pop-in 160ms var(--taste-ease-out); }
+  dialog[open] { animation: dlg-in 200ms var(--taste-ease-out); }
+  dialog[open]::backdrop { animation: fade 200ms ease-out; }
+  .card:active { transform: scale(.985); }
+  .card.landed { animation: land 260ms var(--taste-ease-out); }
+  .intro .col { animation: rise 420ms var(--taste-ease-out) both; }
+  .intro .col:nth-child(2) { animation-delay: 50ms; }
+  .intro .col:nth-child(3) { animation-delay: 90ms; }
+  .intro .col:nth-child(4) { animation-delay: 120ms; }
+  .intro .col:nth-child(5) { animation-delay: 150ms; }
+  .intro .week i { transform-origin: bottom; animation: grow 520ms var(--taste-ease-out) both; }
+  .intro .week div:nth-child(1) i { animation-delay: 80ms; }
+  .intro .week div:nth-child(2) i { animation-delay: 120ms; }
+  .intro .week div:nth-child(3) i { animation-delay: 150ms; }
+  .intro .week div:nth-child(4) i { animation-delay: 180ms; }
+  .intro .week div:nth-child(5) i { animation-delay: 210ms; }
+  .intro .week div:nth-child(6) i { animation-delay: 240ms; }
+  .intro .week div:nth-child(7) i { animation-delay: 270ms; }
+
+  /* Theme button and popover */
+  .dock { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 12; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--taste-radius-pill); background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 0 0 1px rgba(var(--tint),.07), var(--glass-shadow); }
+  .dockbtn { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--taste-ink-soft); cursor: pointer; transition: background-color 150ms var(--taste-ease), color 150ms var(--taste-ease), transform 160ms var(--taste-ease-out); }
+  .dockbtn svg { width: 16px; height: 16px; }
+  .dockbtn:hover, .dockbtn[aria-expanded="true"] { background: rgba(var(--tint),.07); color: var(--taste-ink); }
+  .dockbtn:active { transform: scale(.94); }
+  .pop { position: fixed; z-index: 20; left: 16px; bottom: 64px; width: 296px; padding: 16px; border-radius: var(--taste-radius-panel); background: var(--taste-panel); color: var(--taste-ink); box-shadow: var(--taste-lift), 0 24px 48px -16px rgba(0,0,0,.25); }
+  .pop[hidden] { display: none; }
+  .pop .lab { margin: 0 0 8px; font: 500 13px/20px var(--taste-sans); }
+  .pop .lab.next { margin-top: 16px; }
+  .seg3 { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: var(--taste-radius-pill); background: rgba(var(--tint),.04); box-shadow: inset 0 0 0 1px rgba(var(--tint),.04); }
+  .seg3 button { padding: 6px 8px; border-radius: var(--taste-radius-pill); background: transparent; color: var(--taste-ink-soft); transition: color 150ms var(--taste-ease), background-color 150ms var(--taste-ease); }
+  .seg3 button:hover { color: var(--taste-ink); }
+  .seg3 button[aria-checked="true"] { color: var(--taste-ink); background: var(--seg-on); box-shadow: var(--taste-lift); }
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 4px 4px 4px 2px; }
+  .sw, .custom { flex: none; width: 28px; height: 28px; border-radius: 50%; }
+  .sw { padding: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); transition: transform 160ms var(--taste-ease-out); }
+  .sw:active { transform: scale(.94); }
+  .sw[aria-checked="true"], .custom.on { box-shadow: 0 0 0 2px var(--taste-panel), 0 0 0 4px var(--c); }
+  .custom { position: relative; --c: #fff; background: conic-gradient(#e5484d, #f5a524, #ffd60a, #30a46c, #0091ff, #8e4ec6, #e5484d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .custom.on { background: var(--c); }
+  .custom:focus-within { outline: 2px solid var(--taste-accent); outline-offset: 4px; }
+  .custom input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; border-radius: 50%; }
+  .pop [hidden] { display: none; }
+  .pop .rowbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pop .rowbtns .btn { padding: 5px 12px; font-size: 13px; }
+  .toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; max-width: calc(100vw - 24px); padding: 8px 16px; border-radius: var(--taste-radius-pill); background: var(--taste-panel); color: var(--taste-ink); box-shadow: var(--taste-lift), 0 0 0 1px rgba(214,69,107,.55); font: 400 13px/20px var(--taste-sans); }
+  .toast[hidden] { display: none; }
+  .pop .foot-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font: 400 12px/20px var(--taste-mono); color: var(--taste-ink-faint); }
+  @media (prefers-reduced-motion: reduce) { .sw { transition: none; } .sw:active { transform: none; } }
+
+  /* Stage tabs: phones show one column at a time, picked here. */
+  .stages { display: none; }
+
+  @media (max-width: 760px) {
+    .nav { margin: 12px 12px 0; gap: 8px; padding: 0 6px 0 12px; }
+    .nav .sp { display: none; }
+    .nav input { flex: 1; min-width: 0; width: auto; }
+    input, select, textarea { font-size: 16px; line-height: 22px; }
+    .nav input { padding: 3px 12px; }
+    .pop { left: 12px; bottom: calc(64px + env(safe-area-inset-bottom)); width: min(296px, calc(100vw - 24px)); }
+    .dock { left: 12px; }
+    .toast { bottom: calc(68px + env(safe-area-inset-bottom)); }
+
+    .hero { padding: 84px 20px 0; }
+    .hero-top { grid-template-columns: 1fr; gap: 24px; padding-bottom: 24px; }
+    h1 { margin-top: 12px; font-size: 40px; line-height: 44px; }
+    .week { grid-template-columns: repeat(7, 1fr); height: 72px; }
+    .band { padding: 16px 0 20px; grid-template-columns: 1fr 1fr; gap: 14px 0; }
+    .stat { padding: 0 16px; }
+    .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+
+    .stages { display: block; position: sticky; top: 56px; z-index: 5; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; background: var(--ground-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .stages::-webkit-scrollbar { display: none; }
+    .stages .seg { display: inline-flex; padding: 4px; border-radius: var(--taste-radius-pill); background: rgba(var(--tint),.04); box-shadow: inset 0 0 0 1px rgba(var(--tint),.04); }
+    .stages button { min-height: 36px; padding: 6px 14px 6px 12px; display: inline-flex; align-items: center; gap: 8px; border-radius: var(--taste-radius-pill); background: transparent; color: var(--taste-ink-soft); transition: color 150ms var(--taste-ease), background-color 150ms var(--taste-ease); }
+    .stages button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--taste-ink-faint); }
+    .stages button[aria-selected="true"] { color: var(--taste-ink); background: var(--taste-panel); box-shadow: var(--taste-lift); }
+    .stages button[aria-selected="true"]::before { width: 8px; height: 8px; margin: -1px; background: var(--taste-accent); box-shadow: none; }
+    .stages code { font: 400 12px/20px var(--taste-mono); color: var(--taste-ink-faint); }
+
+    .board { display: block; padding: 4px 12px calc(80px + env(safe-area-inset-bottom)); overflow: visible; }
+    .col { display: none; }
+    .col.active { display: block; }
+    .col h2 { padding: 10px 8px 10px 12px; }
+    .col h2 button { width: 36px; height: 36px; font-size: 20px; }
+    .card { padding: 14px; cursor: pointer; }
+      .quiet { min-height: 36px; }
+
+    /* The edit dialog rises from the bottom as a sheet. */
+    dialog { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: var(--taste-radius-panel) var(--taste-radius-panel) 0 0; overflow: auto; }
+    dialog .body { padding: 20px 16px; }
+    .grid { grid-template-columns: 1fr; }
+    dialog .acts { position: sticky; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--taste-ground); }
+    dialog .btn { padding: 9px 18px; }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog[open] { animation: sheet 260ms var(--taste-ease-out); }
+      @keyframes sheet { from { transform: translateY(24px); opacity: 0; } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .btn:active { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pop:not([hidden]), dialog[open], dialog[open]::backdrop, .intro .col, .card.landed { animation: fade 160ms linear both; }
+    .intro .week i { animation: none; }
+    .card:active { transform: none; }
+  }
+</style>
+<script>
+// Runs before first paint so a saved theme never flashes the wrong colours.
+(() => {
+  const root = document.documentElement
+  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16) / 255).map((v) => (v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4))); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] }
+  window.__applyAccent = (hex) => { root.style.setProperty('--user-accent', hex); root.style.setProperty('--user-accent-ink', lum(hex) > .179 ? '#16171c' : '#ffffff') }
+  window.__applyMode = (mode) => { root.dataset.theme = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light' }
+  try {
+    const t = JSON.parse(localStorage.getItem('job-search-board-theme')) || {}
+    __applyMode(t.mode || 'system')
+    if (/^#[0-9a-f]{6}$/i.test(t.accent)) __applyAccent(t.accent)
+  } catch (e) { __applyMode('system') }
+})()
+</script>
+</head>
+<body>
+
+<div class="nav on-dark" id="nav">
+  <img class="mark" src="logos/mark-2x.png" width="24" height="24" alt="Job Search Board logo">
+  <span class="sp"></span>
+  <input id="search" type="search" placeholder="Search people, companies" aria-label="Search people and companies">
+  <button class="btn primary accent" id="add" type="button">Add Lead</button>
+</div>
+
+<div class="pop" id="themepop" role="dialog" aria-label="Theme and board settings" hidden>
+  <p class="lab">Appearance</p>
+  <div class="seg3" role="radiogroup" aria-label="Appearance">
+    <button type="button" role="radio" data-mode="light" aria-checked="false">Light</button>
+    <button type="button" role="radio" data-mode="dark" aria-checked="false">Dark</button>
+    <button type="button" role="radio" data-mode="system" aria-checked="false">Auto</button>
+  </div>
+  <p class="lab next">Accent</p>
+  <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent colour"></div>
+  <div class="foot-row"><code id="hex">#645CEB</code><button class="quiet" id="theme-reset" type="button">Reset theme</button></div>
+  <div id="boardsec" hidden>
+    <p class="lab next">Board</p>
+    <div class="rowbtns"><button class="btn secondary" id="signout" type="button">Sign out</button></div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <button class="dockbtn" id="theme" type="button" aria-label="Theme and board settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="themepop"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<header class="hero" id="hero">
+  <canvas id="rays" aria-hidden="true"></canvas>
+  <div class="hero-top">
+    <div>
+      <div class="eyebrow" id="today"></div>
+      <h1 id="title" contenteditable="plaintext-only" spellcheck="false" enterkeyhint="done" title="Click to rename">Job Search 2027</h1>
+    </div>
+    <div class="week" id="week" role="img"></div>
+  </div>
+  <section class="band" aria-label="Summary">
+    <div class="stat"><b id="s-today">0</b><span>calls left today</span></div>
+    <div class="stat"><b id="s-reply">0</b><span>open leads</span></div>
+    <div class="stat"><b id="s-waiting">0</b><span>waiting on them</span></div>
+    <div class="stat"><b id="s-next">Nothing booked</b><span id="s-next-l">next up</span></div>
+  </section>
+</header>
+
+<nav class="stages" aria-label="Stages"><div class="seg" id="stages" role="tablist"></div></nav>
+
+<main class="board" id="board"></main>
+
+<dialog id="login" aria-labelledby="login-title">
+  <form id="login-form">
+    <div class="body">
+      <div class="eyebrow" id="login-eyebrow">Locked</div>
+      <h3 id="login-title">Enter your password</h3>
+      <p class="hint" id="login-msg" role="status"></p>
+      <div id="login-fields">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+    </div>
+    <div class="acts"><span class="sp"></span><button class="btn primary" id="login-go" type="submit">Unlock</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form method="dialog" id="form">
+    <div class="body">
+      <div class="eyebrow" id="dlg-eyebrow">Person</div>
+      <h3 id="dlg-title">Add lead</h3>
+      <div class="grid">
+        <div><label for="f-company">Company</label><input id="f-company" name="company" placeholder="Quillbright"></div>
+        <div><label for="f-person">Person</label><input id="f-person" name="person" placeholder="Name, title"></div>
+        <div class="wide"><label for="f-role">Role</label><input id="f-role" name="role" placeholder="Senior Product Designer"></div>
+        <div><label for="f-status">Stage</label><select id="f-status" name="status"></select></div>
+        <div><label for="f-source">Source</label><select id="f-source" name="source"><option>LinkedIn</option><option>Email</option><option>Referral</option><option>Other</option></select></div>
+        <div class="wide"><label for="f-next">Next step</label><input id="f-next" name="next" placeholder="Send resume"></div>
+        <div><label for="f-at">Date and time</label><input id="f-at" name="at" type="datetime-local"></div>
+        <div><label for="f-when">Or a note on timing</label><input id="f-when" name="when" placeholder="Sent Dec 17"></div>
+        <div class="wide"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" rows="3"></textarea></div>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="quiet" id="delete" type="button">Delete</button>
+      <span class="sp"></span>
+      <button class="btn secondary" value="cancel" type="submit" formnovalidate>Cancel</button>
+      <button class="btn primary" value="save" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const COLS = [
+  { id: 'leads',        name: 'Leads',          empty: 'No open leads.' },
+  { id: 'waiting',      name: 'Waiting on them',empty: 'Nothing out for an answer.' },
+  { id: 'scheduled',    name: 'Scheduled',      empty: 'No calls booked.' },
+  { id: 'interviewing', name: 'Interviewing',   empty: 'Drop a card here after a first call.' },
+  { id: 'closed',       name: 'Closed',         empty: 'Nothing closed.' },
+]
+// Optional company logos: put an image in logos/ and map the lower-case company name to it.
+// Cards without one show initials. Example: 'quillbright': 'quillbright.png'
+const LOGOS = {}
+
+const KEY = 'job-search-board-v1'
+// Two ways to store the board. 'local' keeps it in this browser (demo mode, no setup).
+// 'server' keeps it in your database through /api/leads, once a database is connected on Vercel.
+let mode = 'local'
+let items = []
+let query = ''
+let editing = null
+let landed = null // card that just moved or was saved, for a one-off settle
+let stage = null // the column shown on a phone
+
+function loadLocal() {
+  try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) return v } catch (e) {}
+  return []
+}
+function saveLocal() {
+  try { localStorage.setItem(KEY, JSON.stringify(items)) } catch (e) { setStatus('Could not save in this browser') }
+}
+
+// Database mode sends only what changed since the last sync, one request at a time.
+const FIELDS = ['company', 'person', 'role', 'status', 'source', 'next', 'at', 'when', 'notes']
+const sig = (it, pos) => JSON.stringify([...FIELDS.map((k) => it[k] || ''), pos])
+const row = (it, pos) => ({ id: it.id, ...Object.fromEntries(FIELDS.map((k) => [k, it[k] || ''])), pos })
+let synced = new Map() // id -> signature, as the server has it
+let writing = Promise.resolve()
+let failed = false
+let rev = 0 // bumps on every local change, so a slow refresh cannot overwrite a newer edit
+
+// There is no status bar; only problems are shown, as a small notice at the bottom.
+function setStatus(t) { const bad = /^Could not/.test(t || ''); $('toast').textContent = bad ? t : ''; $('toast').hidden = !bad }
+const SAVED = { local: 'Demo mode: saved in this browser only', server: 'Saved to your database' }
+
+function save() {
+  rev++
+  if (mode === 'server') push(); else saveLocal()
+}
+function push() {
+  setStatus('Saving…')
+  writing = writing.then(async () => {
+    const up = [], seen = new Set()
+    items.forEach((it, i) => { seen.add(it.id); const r = row(it, i + 1); if (synced.get(it.id) !== sig(r, r.pos)) up.push(r) })
+    const remove = [...synced.keys()].filter((id) => !seen.has(id))
+    if (!up.length && !remove.length) { if (!failed) setStatus(SAVED.server); return }
+    try {
+      const r = await fetch('api/leads', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ upsert: up, remove }) })
+      if (r.status === 401) { showLogin(); throw new Error('signed out') }
+      if (!r.ok) throw new Error('HTTP ' + r.status)
+      up.forEach((u) => synced.set(u.id, sig(u, u.pos))); remove.forEach((id) => synced.delete(id))
+      failed = false; setStatus(SAVED.server)
+    } catch (e) { failed = true; setStatus('Could not save. Trying again soon.') }
+  })
+}
+// The title is a board-wide setting: in database mode it lives in the database so every device shows the same one.
+async function saveTitle(t) {
+  try {
+    const r = await fetch('api/settings', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: t }) })
+    if (r.status === 401) return showLogin()
+    if (!r.ok) throw new Error('HTTP ' + r.status)
+    setStatus('')
+  } catch (e) { setStatus('Could not save the title. It is kept in this browser for now.') }
+}
+async function loadTitle() {
+  if (document.activeElement === titleEl) return // do not overwrite what you are typing
+  try {
+    const r = await fetch('api/settings', { cache: 'no-store' })
+    if (!r.ok) return
+    const { title } = await r.json()
+    showTitle(title || DEFAULT_TITLE)
+    try { if (title) localStorage.setItem(TITLE_KEY, title); else localStorage.removeItem(TITLE_KEY) } catch (e) {}
+  } catch (e) {}
+}
+async function refresh() {
+  await writing
+  if (failed) return push()
+  const start = rev
+  try {
+    const r = await fetch('api/leads', { cache: 'no-store' })
+    if (r.status === 401) return showLogin()
+    if (!r.ok) throw new Error('HTTP ' + r.status)
+    const { leads } = await r.json()
+    if (rev !== start || dlg.open) return // you changed something meanwhile; keep it and try again later
+    items = leads
+    synced = new Map(leads.map((l) => [l.id, sig(l, l.pos)]))
+    $('boardsec').hidden = false
+    setStatus(SAVED.server); render(); loadTitle()
+  } catch (e) { setStatus('Could not reach the database') }
+}
+
+const $ = (id) => document.getElementById(id)
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n }
+const sameDay = (a, b) => a.toDateString() === b.toDateString()
+function clock(d) { const h = d.getHours(), m = d.getMinutes(); return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? 'am' : 'pm') }
+function whenText(it, now) {
+  if (!it.at) return it.when || ''
+  const d = new Date(it.at)
+  const day = sameDay(d, now) ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+  return day + ' · ' + clock(d) + (d < now && it.status === 'scheduled' ? ' · done? move it on' : '')
+}
+
+function render() {
+  const now = new Date()
+  $('today').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+  const q = query.trim().toLowerCase()
+  const board = $('board')
+  board.textContent = ''
+  if (!stage) stage = items.some((it) => it.status === 'scheduled' && it.at && sameDay(new Date(it.at), now) && new Date(it.at) >= now) ? 'scheduled' : 'leads'
+  const tabs = $('stages'); tabs.textContent = ''
+  for (const c of COLS) {
+    const list = items.filter((it) => it.status === c.id && (!q || Object.values(it).join(' ').toLowerCase().includes(q)))
+    const col = el('section', c.id === stage ? 'col active' : 'col'); col.dataset.col = c.id; col.setAttribute('aria-label', c.name)
+    const tab = el('button', '', c.name); tab.type = 'button'; tab.setAttribute('role', 'tab'); tab.setAttribute('aria-selected', String(c.id === stage))
+    tab.append(el('code', '', String(list.length)))
+    tab.onclick = () => { stage = c.id; render(); const bar = tabs.parentElement; if (bar.getBoundingClientRect().top <= 57) scrollTo({ top: scrollY + $('board').getBoundingClientRect().top - 120 }) ; tabs.querySelector('[aria-selected="true"]').scrollIntoView({ block: 'nearest', inline: 'center' }) }
+    tabs.append(tab)
+    const h = el('h2')
+    const plus = el('button', '', '+'); plus.type = 'button'; plus.setAttribute('aria-label', 'Add to ' + c.name); plus.onclick = () => openDialog(null, c.id)
+    h.append(el('span', '', c.name), el('code', '', String(list.length)), plus)
+    const cards = el('div', 'cards')
+    if (!list.length) cards.append(el('p', 'empty', q ? 'No match here.' : !items.length && c.id === 'leads' ? 'Nothing here yet. Press Add Lead to start.' : c.empty))
+    for (const it of list) cards.append(card(it, now))
+    col.append(h, cards)
+    board.append(col)
+  }
+  const sched = items.filter((it) => it.status === 'scheduled' && it.at).map((it) => ({ it, d: new Date(it.at) })).filter((x) => x.d >= now).sort((a, b) => a.d - b.d)
+  $('s-today').textContent = sched.filter((x) => sameDay(x.d, now)).length
+  $('s-reply').textContent = items.filter((it) => it.status === 'leads').length
+  $('s-waiting').textContent = items.filter((it) => it.status === 'waiting').length
+  const days = [...Array(7)].map((_, i) => { const d = new Date(now); d.setDate(d.getDate() + i); return d })
+  const counts = days.map((d) => items.filter((it) => it.status === 'scheduled' && it.at && sameDay(new Date(it.at), d)).length)
+  const max = Math.max(1, ...counts)
+  const week = $('week'); week.textContent = ''
+  week.setAttribute('aria-label', 'Calls booked over the next seven days: ' + days.map((d, i) => d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + counts[i]).join(', '))
+  days.forEach((d, i) => {
+    const col = el('div', i === 0 ? 'on' : ''), bar = el('i')
+    bar.style.height = Math.max(6, Math.round(counts[i] / max * 100)) + '%'
+    col.append(bar, el('span', '', d.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 2)))
+    week.append(col)
+  })
+  if (sched[0]) { $('s-next').textContent = sched[0].it.company; $('s-next-l').textContent = 'next up · ' + whenText(sched[0].it, now).toLowerCase() }
+  else { $('s-next').textContent = 'Nothing booked'; $('s-next-l').textContent = 'next up' }
+}
+
+const initials = (s) => s.split(',')[0].trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase()
+function avatar(it) {
+  const a = el('span', 'av'); a.setAttribute('aria-hidden', 'true')
+  const fallback = () => { a.textContent = initials(it.person || it.company || '?'); if (it.person) a.classList.add('person') }
+  const file = LOGOS[(it.company || '').trim().toLowerCase()]
+  if (!file) { fallback(); return a }
+  a.classList.add('logo')
+  const img = el('img'); img.alt = ''; img.draggable = false; img.src = 'logos/' + file; img.onerror = () => { img.remove(); a.classList.remove('logo'); fallback() }
+  a.append(img)
+  return a
+}
+
+function card(it, now) {
+  const b = el('button', 'card'); b.type = 'button'; b.draggable = true; b.dataset.id = it.id; if (it.id === landed) b.classList.add('landed')
+  const top = el('span', 'top'); top.append(avatar(it), el('b', '', it.company || it.person || 'Untitled'))
+  if (it.source) top.append(el('em', '', it.source))
+  b.append(top)
+  if (it.person && it.company) b.append(el('span', 'who', it.person))
+  if (it.role) b.append(el('span', 'role', it.role))
+  if (it.next) b.append(el('span', 'next', it.next))
+  const w = whenText(it, now)
+  if (w) { const s = el('span', 'when', w); if (it.at && sameDay(new Date(it.at), now) && it.status === 'scheduled') s.classList.add('today'); b.append(s) }
+  if (it.notes) b.title = it.notes
+  b.onclick = () => openDialog(it)
+  b.ondragstart = (e) => { e.dataTransfer.setData('text/plain', it.id); e.dataTransfer.effectAllowed = 'move'; requestAnimationFrame(() => b.classList.add('dragging')) }
+  b.ondragend = () => { b.classList.remove('dragging'); document.querySelectorAll('.col.over').forEach((c) => c.classList.remove('over')) }
+  return b
+}
+
+// Drag between columns; drop above the card under the pointer.
+const board = $('board')
+board.addEventListener('dragover', (e) => {
+  const col = e.target.closest('.col'); if (!col) return
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move'
+  document.querySelectorAll('.col.over').forEach((c) => c !== col && c.classList.remove('over'))
+  col.classList.add('over')
+})
+board.addEventListener('drop', (e) => {
+  const col = e.target.closest('.col'); if (!col) return
+  e.preventDefault()
+  const id = e.dataTransfer.getData('text/plain')
+  const from = items.findIndex((it) => it.id === id); if (from < 0) return
+  const [it] = items.splice(from, 1)
+  it.status = col.dataset.col
+  const before = [...col.querySelectorAll('.card')].find((c) => c.dataset.id !== id && e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2)
+  const to = before ? items.findIndex((x) => x.id === before.dataset.id) : -1
+  if (to < 0) items.push(it); else items.splice(to, 0, it)
+  landed = it.id; save(); render(); landed = null
+})
+
+// Add and edit
+const dlg = $('dlg'), form = $('form')
+$('f-status').append(...COLS.map((c) => { const o = el('option', '', c.name); o.value = c.id; return o }))
+function openDialog(it, status) {
+  editing = it
+  $('dlg-title').textContent = it ? (it.company || it.person) : 'Add lead'
+  $('dlg-eyebrow').textContent = it ? COLS.find((c) => c.id === it.status).name : 'New'
+  $('delete').hidden = !it
+  const v = it || { status: status || 'leads', source: 'LinkedIn' }
+  for (const k of ['company', 'person', 'role', 'status', 'source', 'next', 'at', 'when', 'notes']) form.elements[k].value = v[k] || ''
+  if (v.source && ![...form.elements.source.options].some((o) => o.value === v.source)) form.elements.source.value = 'Other'
+  dlg.returnValue = ''
+  dlg.showModal()
+}
+dlg.addEventListener('close', () => {
+  if (dlg.returnValue !== 'save') return
+  const data = Object.fromEntries(new FormData(form))
+  if (!data.company.trim() && !data.person.trim()) return
+  if (editing) { Object.assign(editing, data); landed = editing.id }
+  else { landed = 'n' + Date.now(); items.push({ id: landed, ...data }); stage = data.status }
+  save(); render(); landed = null
+})
+$('delete').onclick = () => { items = items.filter((it) => it !== editing); save(); render(); dlg.close('cancel') }
+$('add').onclick = () => openDialog(null)
+$('search').oninput = (e) => { query = e.target.value; render() }
+
+// Sign-in, for database mode
+const login = $('login'), loginForm = $('login-form'), pw = $('pw')
+login.addEventListener('cancel', (e) => e.preventDefault()) // stays up until you unlock it
+function showLogin(msg, locked) {
+  $('boardsec').hidden = true; setStatus('Locked')
+  $('login-msg').textContent = msg || ''
+  $('login-msg').className = 'hint'
+  $('login-fields').hidden = $('login-go').hidden = Boolean(locked)
+  $('login-title').textContent = locked ? 'One more step' : 'Enter your password'
+  if (!login.open) login.showModal()
+  if (!locked) pw.focus()
+}
+loginForm.onsubmit = async (e) => {
+  e.preventDefault()
+  $('login-go').disabled = true
+  try {
+    const r = await fetch('api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw.value }) })
+    if (r.ok) { pw.value = ''; login.close(); await refresh(); return }
+    $('login-msg').textContent = r.status === 401 ? 'That password is not right.' : 'Could not sign in. Try again.'
+    $('login-msg').className = 'hint error'; pw.select()
+  } catch (err) {
+    $('login-msg').textContent = 'Could not reach the server.'; $('login-msg').className = 'hint error'
+  }
+  $('login-go').disabled = false
+}
+$('signout').onclick = async () => {
+  try { await fetch('api/session', { method: 'DELETE' }) } catch (e) {}
+  items = []; synced = new Map(); render(); showLogin('Signed out.')
+}
+
+// Work out which mode this copy is running in. No /api (a static host or a local file) means demo mode.
+async function boot() {
+  let s = null
+  try {
+    const r = await fetch('api/session', { cache: 'no-store' })
+    if (r.ok && /json/.test(r.headers.get('content-type') || '')) s = await r.json()
+  } catch (e) {}
+  if (!s || s.mode === 'demo') { mode = 'local'; items = loadLocal(); setStatus(SAVED.local); return }
+  mode = 'server'; items = []
+  if (s.mode === 'needs-password') { showLogin('A database is connected, but the password is not ready. ' + (s.reason || 'Set APP_PASSWORD.') + ' Set it in your host\'s environment variables and redeploy. Until then the board stays locked so nobody can edit it.', true); return }
+  if (s.authed) await refresh(); else showLogin()
+}
+
+let heroRGB = [0.561, 0.537, 0.961] // the accent as the hero light sees it
+let heroKick = () => {}
+// Hero light: soft violet rays from the top left, dimmed and lifted by slow cloud cover. WebGL, drawn at half resolution.
+;(() => {
+  const hero = $('hero'), c = $('rays')
+  const gl = c.getContext('webgl', { antialias: false, premultipliedAlpha: true })
+  if (!gl) return
+  const frag = `precision mediump float;
+    uniform vec2 r; uniform float t; uniform vec3 uA;
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    float h1(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+    float n1(float x) { float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(h1(i), h1(i + 1.0), f); }
+    float n2(vec2 x) {
+      vec2 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+    }
+    float fbm(vec2 x) { return n2(x) * 0.55 + n2(x * 2.03 + 11.0) * 0.30 + n2(x * 4.01 + 27.0) * 0.15; }
+    void main() {
+      vec2 p = gl_FragCoord.xy / r.y;
+      float asp = r.x / r.y;
+      // The light sits off the top left corner and falls down and to the right.
+      vec2 o = vec2(-0.03 * asp, 1.34);
+      vec2 d = p - o;
+      float dist = length(d);
+      float rel = atan(d.y, d.x) + 0.52;
+      // The shafts themselves stay put.
+      float shafts = n1(rel * 5.0 + 3.0) * 0.6 + n1(rel * 11.0 + 9.0) * 0.4;
+      shafts = mix(pow(shafts, 1.5) * 1.4, 0.45, smoothstep(0.4, asp * 0.9, dist) * 0.6);
+      // Clouds cross the light: each shaft swells and dims as cover drifts over it.
+      float cover = fbm(vec2(rel * 2.4 + t * 0.030, t * 0.011));
+      float clouds = smoothstep(0.22, 0.78, cover);
+      // A thinner haze drifting through the air the light passes.
+      float haze = fbm(p * vec2(0.7, 1.6) + vec2(t * 0.022, t * 0.006));
+      float cone = smoothstep(1.35, 0.15, abs(rel));
+      float reach = exp(-dist * 2.1 / asp);
+      float glow = exp(-dist * dist * 1.1);
+      float al = shafts * cone * reach * (0.18 + 0.82 * clouds) * (0.75 + 0.5 * haze) * 0.5;
+      al += glow * 0.15 * (0.7 + 0.3 * clouds);
+      al += (hash(gl_FragCoord.xy) - 0.5) / 255.0 * 2.0;
+      al = clamp(al, 0.0, 1.0);
+      vec3 col = mix(uA, mix(uA, vec3(1.0), 0.5), glow * 0.6);
+      gl_FragColor = vec4(col * al, al);
+    }`
+  const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x }
+  const prog = gl.createProgram()
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }'))
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag))
+  gl.linkProgram(prog)
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return
+  gl.useProgram(prog)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(prog, 'p'), 2, gl.FLOAT, false, 0, 0)
+  const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't'), uA = gl.getUniformLocation(prog, 'uA')
+  const still = matchMedia('(prefers-reduced-motion: reduce)')
+  let visible = true, raf = 0
+  const draw = (ms) => {
+    raf = 0
+    gl.viewport(0, 0, c.width, c.height)
+    gl.uniform2f(uR, c.width, c.height)
+    gl.uniform3f(uA, heroRGB[0], heroRGB[1], heroRGB[2])
+    gl.uniform1f(uT, still.matches ? 40 : 40 + ms / 1000)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    if (visible && !document.hidden && !still.matches) raf = requestAnimationFrame(draw)
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw) }
+  heroKick = kick
+  new ResizeObserver(() => { c.width = Math.max(1, Math.round(hero.clientWidth / 2)); c.height = Math.max(1, Math.round(hero.clientHeight / 2)); kick() }).observe(hero)
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick() }).observe(hero)
+  document.addEventListener('visibilitychange', kick)
+  still.addEventListener('change', kick)
+  hero.classList.add('gl')
+})()
+
+// Theme: light, dark or follow the system, plus an accent colour. Saved in this browser.
+const THEME_KEY = 'job-search-board-theme'
+const DEFAULT_ACCENT = '#645ceb'
+const PRESETS = [['Violet', '#645ceb'], ['Blue', '#2f6feb'], ['Teal', '#0f9d8a'], ['Green', '#3d9a50'], ['Amber', '#e08a1e'], ['Rose', '#d6456b']]
+const theme = { mode: 'system', accent: DEFAULT_ACCENT }
+try { Object.assign(theme, JSON.parse(localStorage.getItem(THEME_KEY)) || {}) } catch (e) {}
+if (!/^#[0-9a-f]{6}$/i.test(theme.accent)) theme.accent = DEFAULT_ACCENT
+if (!['light', 'dark', 'system'].includes(theme.mode)) theme.mode = 'system'
+
+const swatches = $('swatches')
+const swButtons = PRESETS.map(([name, hex]) => {
+  const b = el('button', 'sw'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', name); b.style.setProperty('--c', hex)
+  b.onclick = () => { theme.accent = hex; applyTheme() }
+  swatches.append(b); return [b, hex]
+})
+const custom = el('label', 'custom'); custom.title = 'Custom colour'
+const picker = el('input'); picker.type = 'color'; picker.setAttribute('aria-label', 'Custom accent colour')
+picker.oninput = () => { theme.accent = picker.value.toLowerCase(); applyTheme() }
+custom.append(picker); swatches.append(custom)
+
+function applyTheme() {
+  __applyMode(theme.mode); __applyAccent(theme.accent)
+  const n = parseInt(theme.accent.slice(1), 16)
+  heroRGB = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => (v * 0.65 + 255 * 0.35) / 255)
+  heroKick()
+  document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === theme.mode)))
+  let preset = false
+  for (const [b, hex] of swButtons) { const on = hex === theme.accent.toLowerCase(); preset = preset || on; b.setAttribute('aria-checked', String(on)) }
+  custom.classList.toggle('on', !preset); custom.style.setProperty('--c', theme.accent); picker.value = theme.accent
+  $('hex').textContent = theme.accent.toUpperCase()
+  try { localStorage.setItem(THEME_KEY, JSON.stringify(theme)) } catch (e) {}
+}
+document.querySelectorAll('[data-mode]').forEach((b) => { b.onclick = () => { theme.mode = b.dataset.mode; applyTheme() } })
+$('theme-reset').onclick = () => { theme.mode = 'system'; theme.accent = DEFAULT_ACCENT; applyTheme() }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (theme.mode === 'system') applyTheme() })
+
+const pop = $('themepop'), tbtn = $('theme')
+const placePop = () => {
+  // Desktop: open upward from the button, left edges aligned. Phones keep the CSS (inset from the left).
+  if (innerWidth <= 760) { pop.style.left = ''; pop.style.bottom = ''; return }
+  const r = tbtn.getBoundingClientRect()
+  pop.style.bottom = Math.round(innerHeight - r.top + 10) + 'px'
+  pop.style.left = Math.max(12, Math.round(r.left)) + 'px'
+}
+
+const setPop = (open) => { if (open) { pop.hidden = false; placePop() } pop.hidden = !open; tbtn.setAttribute('aria-expanded', String(open)) }
+addEventListener('resize', () => { if (!pop.hidden) placePop() })
+tbtn.onclick = () => setPop(pop.hidden)
+document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !tbtn.contains(e.target)) setPop(false) })
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { setPop(false); tbtn.focus() } })
+
+const nav = $('nav')
+const tint = () => nav.classList.toggle('on-dark', $('hero').getBoundingClientRect().bottom > 34)
+addEventListener('scroll', tint, { passive: true }); addEventListener('resize', tint); tint()
+
+// Editable title: click it, type, press Enter. Kept in this browser.
+const TITLE_KEY = 'job-search-board-title', DEFAULT_TITLE = 'Job Search 2027'
+const titleEl = $('title')
+const showTitle = (t) => { titleEl.textContent = t; document.title = t }
+try { showTitle(localStorage.getItem(TITLE_KEY) || DEFAULT_TITLE) } catch (e) {}
+if (!titleEl.isContentEditable) titleEl.contentEditable = 'true' // older browsers without plaintext-only
+function commitTitle() {
+  const t = titleEl.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) || DEFAULT_TITLE
+  showTitle(t)
+  try { if (t === DEFAULT_TITLE) localStorage.removeItem(TITLE_KEY); else localStorage.setItem(TITLE_KEY, t) } catch (e) {}
+  if (mode === 'server') saveTitle(t === DEFAULT_TITLE ? '' : t)
+}
+titleEl.addEventListener('blur', commitTitle)
+titleEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); commitTitle(); titleEl.blur() }
+  else if (e.key === 'Escape') { titleEl.textContent = document.title; commitTitle(); titleEl.blur() }
+})
+titleEl.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain').replace(/\s+/g, ' ')) })
+
+applyTheme()
+boot().then(() => {
+  document.documentElement.classList.add('intro')
+  setTimeout(() => document.documentElement.classList.remove('intro'), 1000)
+  render()
+  setInterval(() => {
+    if (document.querySelector('.card.dragging')) return
+    if (mode === 'server' && !dlg.open && !login.open) refresh(); else render()
+  }, 60000)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && mode === 'server' && !dlg.open && !login.open) refresh() })
+})
+</script>
+</body>
+</html>

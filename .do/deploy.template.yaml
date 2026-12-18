@@ -1,0 +1,30 @@
+# DigitalOcean App Platform template for the "Deploy to DigitalOcean" button (see the README).
+# Everything sits under `spec:`; the button does not work without it.
+# This needs a public repo. It creates a development Postgres database, which is a paid add-on.
+spec:
+  name: job-search-board
+  services:
+    - name: web
+      git:
+        repo_clone_url: https://github.com/V-Downs/job-search-board.git
+        branch: main
+      build_command: npm install --omit=dev
+      run_command: npm start
+      http_port: 8080            # App Platform sets PORT to this; the server reads PORT
+      instance_size_slug: apps-s-1vcpu-0.5gb
+      instance_count: 1
+      health_check:
+        http_path: /healthz
+      envs:
+        - key: DATABASE_URL
+          scope: RUN_TIME
+          value: ${db.DATABASE_URL}
+        - key: APP_PASSWORD
+          scope: RUN_TIME
+          type: SECRET
+          value: replace-me-with-a-long-password   # you are asked for this when you create the app; use your own
+  databases:
+    - name: db
+      engine: PG
+      version: "16"
+      production: false          # a development database; switch to a managed database later if you want backups
