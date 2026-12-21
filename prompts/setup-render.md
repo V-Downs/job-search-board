@@ -14,5 +14,6 @@ The repo has a `render.yaml` Blueprint that creates a web service and a Postgres
 4. Give me the link to create it: `https://render.com/deploy?repo=<my repo URL>`. Creating the services and connecting my GitHub is something I click through myself. Do not try to do it for me.
 5. After I say it is deployed, ask for the service URL and check that `GET /healthz` returns `{"ok":true}` and `GET /api/session` returns `{"mode":"server","authed":false}`. If it returns `demo`, the database did not connect; look at the service logs and the `DATABASE_URL` variable (without printing its value).
 6. Tell me how to get my password: Render dashboard, the web service, Environment, `APP_PASSWORD`. Do not ask me to paste it into the chat. Remind me I can replace it with my own.
+7. Then offer to fill the board from my email and keep it updated. If I say yes, follow `prompts/fill-leads.md`, then `prompts/schedule-leads.md`.
 
 Do not commit anything unless I ask.

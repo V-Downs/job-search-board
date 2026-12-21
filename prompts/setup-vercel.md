@@ -13,5 +13,6 @@ Set up this repo as my own Job Search Board on Vercel, with a Neon Postgres data
 5. Ask me before deploying. Then run `vercel deploy --prod`.
 6. Check that it worked: `GET /api/session` on the deployed URL should return `{"mode":"server","authed":false}`. If it returns `needs-password`, the variable did not reach the deployment, so redeploy.
 7. Tell me the URL and what to do next: open it, sign in, and press Add Lead to start.
+8. Then offer to fill the board from my email and keep it updated. If I say yes, follow `prompts/fill-leads.md`, then `prompts/schedule-leads.md`.
 
 Do not commit anything unless I ask.

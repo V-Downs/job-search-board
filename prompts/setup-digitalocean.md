@@ -14,5 +14,6 @@ The repo has `.do/deploy.template.yaml`, which describes a Node web service and 
 4. Give me the link to create it: `https://cloud.digitalocean.com/apps/new?repo=<my repo URL>/tree/main`. Creating the app, connecting my GitHub and choosing my password are things I click through myself. Do not try to do it for me. Remind me to replace the placeholder password with my own long one.
 5. After I say it is deployed, ask for the app URL and check that `GET /healthz` returns `{"ok":true}` and `GET /api/session` returns `{"mode":"server","authed":false}`. If it returns `demo`, the database did not connect; look at the app's runtime logs and check that `DATABASE_URL` resolved to a real connection string and not the literal text `${db.DATABASE_URL}` (do not print its value).
 6. My password is the one I chose in step 4. Do not ask me to paste it into the chat. I can change it any time under the app's Settings, then Environment Variables (`APP_PASSWORD`).
+7. Then offer to fill the board from my email and keep it updated. If I say yes, follow `prompts/fill-leads.md`, then `prompts/schedule-leads.md`.
 
 Do not commit anything unless I ask.
